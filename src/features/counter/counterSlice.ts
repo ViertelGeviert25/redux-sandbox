@@ -1,4 +1,8 @@
-import { createSlice, type Dispatch } from "@reduxjs/toolkit";
+import {
+    createSlice,
+    type Dispatch,
+    type PayloadAction,
+} from "@reduxjs/toolkit";
 import type { RootState } from "../../store";
 
 export interface CounterState {
@@ -14,6 +18,7 @@ export const counterSlice = createSlice({
     initialState,
     reducers: {
         increment: (state) => {
+            // console.log("action", action);
             // Redux Toolkit allows us to write "mutating" logic in reducers. It
             // doesn't actually mutate the state because it uses the Immer library,
             // which detects changes to a "draft state" and produces a brand new
@@ -24,7 +29,7 @@ export const counterSlice = createSlice({
         decrement: (state) => {
             state.value -= 1;
         },
-        incrementByAmount: (state, action) => {
+        incrementByAmount: (state, action: PayloadAction<number>) => {
             state.value += action.payload;
         },
     },
