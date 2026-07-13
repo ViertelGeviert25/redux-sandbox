@@ -21,9 +21,7 @@ export function Counter() {
                     className={styles.button}
                     aria-label="Increment value"
                     onClick={() => dispatch(increment())}
-                >
-                    +
-                </button>
+                ></button>
                 <span className={styles.value}>{count}</span>
                 <button
                     className={styles.button}
